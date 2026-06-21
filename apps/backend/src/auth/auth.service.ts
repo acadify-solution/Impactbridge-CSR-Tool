@@ -9,15 +9,20 @@ import { sanitizeEntity } from '../utils/sanitize.util';
 
 @Injectable()
 export class AuthService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
   async login(dto: LoginDto) {
     const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
     });
 
-    if (!user || !(await comparePassword(dto.password, user.password))) {
-      throw new BadRequestException('Invalid credentials');
+    if (!user) {
+      throw new BadRequestException('Account not found with this email');
+    }
+
+    const isPasswordValid = await comparePassword(dto.password, user.password);
+    if (!isPasswordValid) {
+      throw new BadRequestException('Incorrect password');
     }
 
     const token = signToken({ sub: user.id, role: user.role });
@@ -51,29 +56,29 @@ export class AuthService {
         ngoProfile:
           role === UserRole.NGO
             ? {
-                create: {
-                  registrationType: 'OTHER',
-                  registrationNumber: '',
-                  founderNames: '',
-                  yearEstablished: 0,
-                  missionStatement: '',
-                },
-              }
+              create: {
+                registrationType: 'OTHER',
+                registrationNumber: '',
+                founderNames: '',
+                yearEstablished: 0,
+                missionStatement: '',
+              },
+            }
             : undefined,
         companyProfile:
           role === UserRole.COMPANY
             ? {
-                create: {
-                  cin: '',
-                  industry: '',
-                },
-              }
+              create: {
+                cin: '',
+                industry: '',
+              },
+            }
             : undefined,
         donorProfile:
           role === UserRole.DONOR
             ? {
-                create: {},
-              }
+              create: {},
+            }
             : undefined,
       },
     });

@@ -22,10 +22,10 @@
 4. **Activity Logging**: Service methods emit audit entries when actor context is available, enabling traceability without altering business responses.
 5. **Frontend Data Fetching**: React Query hooks determine data source (mock vs API) by reading feature flags, normalise payloads to shared DTO shapes, and pass safe data into UI components.
 
-## Architecture Summary
-- **Backend Layers**: Controllers accept DTO-validated bodies, delegate to services, which in turn orchestrate Prisma Client operations. Guards and interceptors enforce authentication, RBAC, and request context population.
-- **Frontend Layers**: App Router segments isolate role-specific dashboards. Shared hooks (`useCompanyProgrammes`, `useProgrammeDetail`, `useUpdateProgramme`, etc.) encapsulate API/mocks, while UI components focus on rendering consistent experiences regardless of data source.
-- **Shared Contracts**: `packages/api-contracts` exports TypeScript DTOs consumed by both apps, ensuring compile-time parity between backend responses and frontend expectations.
+## Architecture Summary (Consolidated)
+- **Backend Layers**: Controllers accept DTO-validated bodies and delegate to services. Note: The architecture is being consolidated from fragmented modules (`user`, `users`, `v1/user`) into unified domain modules (e.g., `user`) using NestJS versioning decorators for route management.
+- **Frontend Layers**: App Router segments isolate role-specific dashboards. Shared hooks encapsulated logic for both mock and API data, governed by a centralized feature-flag system to allow for staged migration.
+- **Shared Contracts**: `@impactbridge/api-contracts` exports TypeScript DTOs consumed by both apps, ensuring parity.
 
 ## Database Schema Snapshot (Prisma Models)
 - **User**: Core identity with email, hashed password, name, and `role` enum (`SUPER_ADMIN`, `NGO`, `COMPANY`, `DONOR`). Relations to specific profile tables.

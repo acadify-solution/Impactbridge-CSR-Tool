@@ -1,0 +1,44 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Next.js build output
+.next/
+out/
+
+# NestJS build output
+dist/
+
+# Env files (keep credentials secret)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*
+
+# TS build info
+*.tsbuildinfo
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# IDE files
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+
+# Prisma client generated outputs
+apps/backend/prisma/generated/
+
+# Storybook build output
+storybook-static/

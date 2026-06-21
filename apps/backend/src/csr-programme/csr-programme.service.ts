@@ -37,16 +37,16 @@ export class CSRProgrammeService {
     ProgrammeStatus,
     ProgrammeStatus[]
   > = {
-    [ProgrammeStatus.DRAFT]: [ProgrammeStatus.ACTIVE],
-    [ProgrammeStatus.ACTIVE]: [ProgrammeStatus.COMPLETED],
-    [ProgrammeStatus.COMPLETED]: [ProgrammeStatus.ARCHIVED],
-    [ProgrammeStatus.ARCHIVED]: [],
-  };
+      [ProgrammeStatus.DRAFT]: [ProgrammeStatus.ACTIVE],
+      [ProgrammeStatus.ACTIVE]: [ProgrammeStatus.COMPLETED],
+      [ProgrammeStatus.COMPLETED]: [ProgrammeStatus.ARCHIVED],
+      [ProgrammeStatus.ARCHIVED]: [],
+    };
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly activityLog: ActivityLogService,
-  ) {}
+  ) { }
 
   async create(
     companyId: string,
@@ -525,7 +525,6 @@ export class CSRProgrammeService {
         programmeId,
         title: {
           equals: title,
-          mode: 'insensitive',
         },
       },
     });
@@ -573,7 +572,7 @@ export class CSRProgrammeService {
       .map(
         (value) =>
           (ProgrammeStatus as Record<string, ProgrammeStatus | undefined>)[
-            value
+          value
           ],
       )
       .filter((value): value is ProgrammeStatus => Boolean(value));
